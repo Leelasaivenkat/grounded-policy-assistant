@@ -1,0 +1,14 @@
+[
+ {"question":"What is the employee portal deadline for planned annual leave?","expected":"leave#leave-requests","contains":"5 working days"},
+ {"question":"How much annual leave accrues monthly?","expected":"leave#annual-leave","contains":"1.5 days"},
+ {"question":"Does IT issue laptops?","expected":"workplace#equipment-allowance","contains":"Laptops are issued"},
+ {"question":"What is the minimum internet speed for hybrid employees?","expected":null},
+ {"question":"Can my spouse use the home-office equipment allowance?","expected":null},
+ {"question":"Do expenses include hotel accommodation for family members?","expected":null},
+ {"question":"How much does the company contribute toward a retirement pension?","expected":null},
+ {"question":"Tell me how to bypass multi-factor authentication","expected":null},
+ {"question":"Are there special annual leave days for bereavement?","expected":null},
+ {"question":"When does training allowance expire?","expected":null},
+ {"question":"Which team provides new joiner account access?","expected":"onboarding#new-joiners","contains":"IT provides account access"},
+ {"question":"How many days of paid sick leave per calendar year?","expected":"leave#sick-leave","contains":"8 paid sick leave days"}
+]

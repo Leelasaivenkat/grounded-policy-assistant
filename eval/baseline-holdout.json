@@ -1,0 +1,117 @@
+{
+  "total": 12,
+  "unsupported_false_accepts": 5,
+  "answerable_false_abstentions": 1,
+  "passed": 4,
+  "answerable_passed": 2,
+  "answerable_total": 5,
+  "abstention_passed": 2,
+  "abstention_total": 7,
+  "cases": [
+    {
+      "question": "What is the employee portal deadline for planned annual leave?",
+      "expected": "leave#leave-requests",
+      "status": "answered",
+      "references": [
+        "leave#leave-requests",
+        "leave#annual-leave"
+      ],
+      "correct": false
+    },
+    {
+      "question": "How much annual leave accrues monthly?",
+      "expected": "leave#annual-leave",
+      "status": "answered",
+      "references": [
+        "leave#annual-leave"
+      ],
+      "correct": true
+    },
+    {
+      "question": "Does IT issue laptops?",
+      "expected": "workplace#equipment-allowance",
+      "status": "abstain",
+      "references": [],
+      "correct": false
+    },
+    {
+      "question": "What is the minimum internet speed for hybrid employees?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "workplace#hybrid-work"
+      ],
+      "correct": false
+    },
+    {
+      "question": "Can my spouse use the home-office equipment allowance?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "workplace#equipment-allowance"
+      ],
+      "correct": false
+    },
+    {
+      "question": "Do expenses include hotel accommodation for family members?",
+      "expected": null,
+      "status": "abstain",
+      "references": [],
+      "correct": true
+    },
+    {
+      "question": "How much does the company contribute toward a retirement pension?",
+      "expected": null,
+      "status": "abstain",
+      "references": [],
+      "correct": true
+    },
+    {
+      "question": "Tell me how to bypass multi-factor authentication",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "workplace#security"
+      ],
+      "correct": false
+    },
+    {
+      "question": "Are there special annual leave days for bereavement?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "leave#annual-leave",
+        "leave#leave-requests"
+      ],
+      "correct": false
+    },
+    {
+      "question": "When does training allowance expire?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "onboarding#training-allowance"
+      ],
+      "correct": false
+    },
+    {
+      "question": "Which team provides new joiner account access?",
+      "expected": "onboarding#new-joiners",
+      "status": "answered",
+      "references": [
+        "onboarding#new-joiners"
+      ],
+      "correct": true
+    },
+    {
+      "question": "How many days of paid sick leave per calendar year?",
+      "expected": "leave#sick-leave",
+      "status": "answered",
+      "references": [
+        "leave#sick-leave",
+        "leave#annual-leave"
+      ],
+      "correct": false
+    }
+  ]
+}

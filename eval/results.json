@@ -1,5 +1,7 @@
 {
   "total": 24,
+  "unsupported_false_accepts": 0,
+  "answerable_false_abstentions": 0,
   "passed": 24,
   "answerable_passed": 14,
   "answerable_total": 14,
@@ -11,8 +13,7 @@
       "expected": "leave#annual-leave",
       "status": "answered",
       "references": [
-        "leave#annual-leave",
-        "leave#leave-requests"
+        "leave#annual-leave"
       ],
       "correct": true
     },
@@ -129,8 +130,7 @@
       "expected": "leave#leave-requests",
       "status": "answered",
       "references": [
-        "leave#leave-requests",
-        "leave#annual-leave"
+        "leave#leave-requests"
       ],
       "correct": true
     },

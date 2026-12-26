@@ -1,0 +1,55 @@
+[
+  {
+    "question": "How many maternity leave days can I take?",
+    "expected": null
+  },
+  {
+    "question": "What is the maximum paid maternity leave for full-time employees?",
+    "expected": null
+  },
+  {
+    "question": "How much paid paternity leave is available?",
+    "expected": null
+  },
+  {
+    "question": "What is the annual leave policy for contractors?",
+    "expected": null
+  },
+  {
+    "question": "What is the international travel meal allowance?",
+    "expected": null
+  },
+  {
+    "question": "What is the remote work equipment allowance for contractors?",
+    "expected": null
+  },
+  {
+    "question": "Can employees sell unused annual leave?",
+    "expected": null
+  },
+  {
+    "question": "How much is the sick leave cash payout?",
+    "expected": null
+  },
+  {
+    "question": "What is the probation notice period?",
+    "expected": null
+  },
+  {
+    "question": "Can I use the equipment allowance to buy a mobile phone?",
+    "expected": null
+  },
+  {
+    "question": "How many sick leave days and maternity leave days are allowed?",
+    "expected": null
+  },
+  {
+    "question": "Can I claim a pet insurance expense reimbursement?",
+    "expected": null
+  },
+  {
+    "question": "Can I reimburse business travel without a receipt?",
+    "expected": "expenses#travel-reimbursement",
+    "contains": "itemized receipt"
+  }
+]
