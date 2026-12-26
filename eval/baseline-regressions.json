@@ -1,0 +1,134 @@
+{
+  "total": 13,
+  "unsupported_false_accepts": 12,
+  "answerable_false_abstentions": 0,
+  "passed": 1,
+  "answerable_passed": 1,
+  "answerable_total": 1,
+  "abstention_passed": 0,
+  "abstention_total": 12,
+  "cases": [
+    {
+      "question": "How many maternity leave days can I take?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "leave#annual-leave",
+        "leave#leave-requests",
+        "leave#sick-leave"
+      ],
+      "correct": false
+    },
+    {
+      "question": "What is the maximum paid maternity leave for full-time employees?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "leave#annual-leave",
+        "leave#sick-leave"
+      ],
+      "correct": false
+    },
+    {
+      "question": "How much paid paternity leave is available?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "leave#sick-leave"
+      ],
+      "correct": false
+    },
+    {
+      "question": "What is the annual leave policy for contractors?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "leave#annual-leave",
+        "leave#leave-requests"
+      ],
+      "correct": false
+    },
+    {
+      "question": "What is the international travel meal allowance?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "expenses#meals"
+      ],
+      "correct": false
+    },
+    {
+      "question": "What is the remote work equipment allowance for contractors?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "workplace#equipment-allowance"
+      ],
+      "correct": false
+    },
+    {
+      "question": "Can employees sell unused annual leave?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "leave#annual-leave"
+      ],
+      "correct": false
+    },
+    {
+      "question": "How much is the sick leave cash payout?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "leave#sick-leave"
+      ],
+      "correct": false
+    },
+    {
+      "question": "What is the probation notice period?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "onboarding#probation-review"
+      ],
+      "correct": false
+    },
+    {
+      "question": "Can I use the equipment allowance to buy a mobile phone?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "workplace#equipment-allowance"
+      ],
+      "correct": false
+    },
+    {
+      "question": "How many sick leave days and maternity leave days are allowed?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "leave#sick-leave"
+      ],
+      "correct": false
+    },
+    {
+      "question": "Can I claim a pet insurance expense reimbursement?",
+      "expected": null,
+      "status": "answered",
+      "references": [
+        "expenses#reimbursement-payment",
+        "expenses#travel-reimbursement"
+      ],
+      "correct": false
+    },
+    {
+      "question": "Can I reimburse business travel without a receipt?",
+      "expected": "expenses#travel-reimbursement",
+      "status": "answered",
+      "references": [
+        "expenses#travel-reimbursement"
+      ],
+      "correct": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Policy Desk
+# Policy Desk | Evidence-first HR policy assistant
 
 ![Policy Desk architecture and verified demonstration results](demo/architecture.svg)
 
@@ -6,9 +6,21 @@ An offline-first HR policy question-answering portfolio project. The goal is to 
 
 The included policies belong to **Cedarline Services, a fictional organization**. This is a newly built demonstration project, not a deployment for a past employer.
 
-Development note: this portfolio demonstration was built with AI-assisted tooling and verified using the reproducible checks documented below.
+**Overview:** A reproducible demonstration of document retrieval, abstention and citation validation. The default mode is not a generative model.
 
-## Quick start
+**Contributions and provenance:** The portfolio owner specified the career use case and requested a working project. An AI coding assistant implemented the synthetic corpus, retrieval, browser UI, CLI, evaluation and tests, and reproduced and repaired the reported false-positive behavior. User-led coding or production deployment has not been established; no claim of either is made. The project is for hands-on learning and interview discussion.
+
+| Technology | Role |
+| --- | --- |
+| Python 3.10+ standard library | Retrieval, CLI, local HTTP service, tests |
+| Markdown | Versionable synthetic policy corpus |
+| BM25 | Keyword-based ranking |
+| HTML/CSS | Local responsive form and cited excerpts |
+| JSON | Labeled cases, results, provider response validation |
+| GitHub Actions | Re-run test suite |
+| OpenAI-compatible endpoint (optional) | Constrained quote selection |
+
+## Installation and working demo
 
 Python 3.10 or later. No third-party dependencies, account, API key or paid subscription is required.
 
@@ -29,9 +41,18 @@ issued by the IT team and are not included in the equipment allowance.
 [workplace#equipment-allowance]
 ```
 
-The actual unwrapped output is the exact source passage. An unsupported question such as "What is the maternity leave duration?" returns an explicit insufficient-evidence message with no citation, not a guessed entitlement.
+The actual unwrapped output is the exact source passage. An unsupported question such as "How many maternity leave days can I take?" returns an explicit insufficient-evidence message with no citation, not a guessed entitlement.
 
-## Problem and scope
+### Interface previews
+
+These actual HTML snapshots were generated directly by the application's renderer using retrieval results. Download and open them locally, or use the live local server to submit other questions.
+
+- [Supported equipment question](demo/policy-answer.html)
+- [Unsupported maternity question](demo/policy-abstention.html)
+
+HTTP integration tests exercised the route and content. The Chromium wrapper could not start because its binary was absent, so browser screenshots and visual/mobile verification remain unavailable. The architecture graphic above is a diagram, not a screenshot.
+
+## Business problem and solution
 
 Routine HR questions about leave, expenses, remote work and onboarding should be answered consistently. In particular, the system should be able to show its evidence and decline questions that cannot be supported by the available documents.
 
@@ -51,14 +72,14 @@ Markdown policy documents
 Question
   -> length / instruction-pattern checks
   -> rank passages by BM25
-  -> minimum score and query-concept overlap
+  -> full content-term coverage per independent question clause
   -> exact cited passages OR abstain
   -> optional model selects quotes, then strict local validation
 ```
 
 BM25 balances how specific a term is across the corpus with how often it occurs in each passage. Section headings receive extra weight, and a small alias table handles common workplace terms. The result includes exact source IDs such as `leave#annual-leave`. Those IDs identify a local filename and section heading, not an external website. Source text is preserved verbatim.
 
-The relevance gate checks term overlap, coverage and score. Its numerical thresholds were chosen against demonstration cases; **they are not confidence probabilities**. This is deterministic document retrieval, not a neural embedding model, semantic entailment system or LLM.
+The relevance gate requires at least two meaningful terms, complete content-term coverage in one ranked passage per clause, and BM25 score ≥ 2. Two independently supported clauses may use two sources; no partial answer is returned if one clause lacks evidence. Its rules and threshold reflect the synthetic corpus; **they are not confidence probabilities**. This is deterministic document retrieval, not a neural embedding model, semantic entailment system or LLM.
 
 ### Optional provider mode (CLI only)
 
@@ -85,18 +106,29 @@ python -m policy_assistant evaluate
 
 Observed on Python 3.12:
 
-| Check | Result |
-| --- | ---: |
-| Unit and local HTTP integration tests | 17 / 17 |
-| Demonstration question benchmark | 24 / 24 |
-| Answerable questions with correct citation and expected phrase | 14 / 14 |
-| Unsupported/unsafe/empty queries correctly declined | 10 / 10 |
+| Evaluation suite | Before | After | Purpose |
+| --- | ---: | ---: | --- |
+| Original demo | 22/24 | 24/24 | Existing examples, stricter exact source-set scoring |
+| Regression | 1/13 | 13/13 | Unsupported benefits and one valid negation |
+| Challenge | 14/24 | 22/24 | Paraphrases, mixed questions, adversarial prompts |
+| Post-fix holdout | 4/12 | 9/12 | New queries written after freezing retrieval rules |
+| **Total** | **41/73** | **68/73** | Synthetic local corpus only |
+| Unsupported queries falsely accepted | 27 | 0 | Across 42 unsupported questions |
+| Unit and HTTP tests (after) | – | 19/19 | Includes exact reported failure |
 
-[Benchmark cases](eval/questions.json) and the [generated run output](eval/results.json) are checked in for reproducibility. Those are hand-authored demonstration cases against this specific small corpus, not an independent blind benchmark or evidence of real-world accuracy. Some questions were used to tune the retrieval thresholds. Tests include ranking, multi-source citations, abstention, query injection, untrusted document text, rejected fabricated quotes/references, model fallback, HTML escaping and local HTTP GET/POST behavior.
+The original 24/24 result used looser scoring (expected reference merely present); this table compares both versions under the same stricter evaluator requiring the exact source set and expected phrases. Run each additional suite using the CLI evaluate --suite regressions, evaluate --suite challenge, or evaluate --suite holdout command.
 
-Additional examples: [multi-source answer JSON](demo/multi-source-answer.json), [abstention example](demo/abstention.json).
+Both before/after result JSONs and all [labeled cases](eval/) are included. The challenge set was authored before the fix and examined against the original implementation; it is not blind. The small post-fix holdout was authored after freezing retrieval rules and was not used to tune the gate. These are not independent third-party benchmarks. No live LLM endpoint was tested.
 
-## Limitations and next steps
+### Findings and recommendations
+
+The previous broad coverage gate admitted "How many maternity leave days can I take?" and returned three unrelated annual/sick/general leave passages. The corpus does not mention maternity leave. The fix requires full question-concept coverage in each source and excludes partially supported multi-intent queries. The exact report became an automated regression; both the CLI and HTTP entry point now abstain.
+
+The strict gate deliberately favors refusing unsupported requests. It now misses five answerable paraphrases or implied constraints, including "Does IT issue laptops?", "What proof of completion is required for training reimbursement?", and a question about claiming after the 30-day travel deadline. These failures remain in results. A production system should prioritize a larger blind labeled set, evaluate semantic relevance and false accepts by question class, and benchmark safe paraphrase handling before relaxing coverage.
+
+Additional examples: [multi-source answer JSON](demo/multi-source-answer.json), [abstention example](demo/abstention.json), [upgrade notes](UPGRADE_NOTES.md).
+
+## Limitations and future scope
 
 - BM25 can miss paraphrases, miss negation, overmatch related words or return a relevant policy section that does not fully resolve a question. The UI calls these *supporting passages*, not verified conclusions.
 - Hand-written synonym and injection rules are limited. Source content is rendered as evidence, not executed; the model has no tools. This is defense in depth, not a guarantee against every prompt-injection or misleading document scenario.
@@ -125,8 +157,8 @@ Additional examples: [multi-source answer JSON](demo/multi-source-answer.json), 
 policies/              Fictional Markdown documents and dataset notes
 policy_assistant/      Index, CLI, local web UI, evaluation, optional provider
 tests/                 Standard-library unit and HTTP integration tests
-eval/                  Labeled demonstration questions and actual results
-demo/                  Actual CLI outputs
+eval/                  Four labeled suites and baseline/upgraded results
+demo/                  Actual CLI outputs, HTML previews and diagram
 ```
 
 For a portfolio review: describe this honestly as a recent independent document-Q&A project built with AI-assisted development, and be able to reproduce and explain the retrieval/evaluation logic. Do not represent it as past employment or a production GenAI deployment.
