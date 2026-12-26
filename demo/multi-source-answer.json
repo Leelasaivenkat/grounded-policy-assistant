@@ -1,0 +1,29 @@
+{
+  "mode": "retrieval-only",
+  "status": "answered",
+  "question": "What is the training allowance and equipment allowance?",
+  "text": "New full-time employees may claim up to ₹6,000 once for approved home-office equipment. Purchases require manager approval before ordering. Laptops are issued by the IT team and are not included in the equipment allowance. [workplace#equipment-allowance]\n\nEmployees who have completed probation may request up to ₹12,000 per financial year for approved job-related learning. Requests must include the course description, total cost and manager approval. Reimbursements are processed after proof of completion. [onboarding#training-allowance]",
+  "sources": [
+    {
+      "passage": {
+        "ref": "workplace#equipment-allowance",
+        "document": "workplace.md",
+        "section": "Equipment allowance",
+        "body": "New full-time employees may claim up to ₹6,000 once for approved home-office equipment. Purchases require manager approval before ordering. Laptops are issued by the IT team and are not included in the equipment allowance."
+      },
+      "score": 5.8639756678328325,
+      "overlap": 2
+    },
+    {
+      "passage": {
+        "ref": "onboarding#training-allowance",
+        "document": "onboarding.md",
+        "section": "Training allowance",
+        "body": "Employees who have completed probation may request up to ₹12,000 per financial year for approved job-related learning. Requests must include the course description, total cost and manager approval. Reimbursements are processed after proof of completion."
+      },
+      "score": 5.076486810529637,
+      "overlap": 2
+    }
+  ],
+  "reason": ""
+}

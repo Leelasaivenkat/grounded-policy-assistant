@@ -1,0 +1,8 @@
+{
+  "mode": "retrieval-only",
+  "status": "abstain",
+  "question": "What is the maternity leave duration?",
+  "text": "I couldn't find enough supporting policy text. Ask about the documented policies or contact HR.",
+  "sources": [],
+  "reason": "insufficient_evidence"
+}
