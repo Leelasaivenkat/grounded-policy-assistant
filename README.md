@@ -127,7 +127,6 @@ policy_assistant/      Index, CLI, local web UI, evaluation, optional provider
 tests/                 Standard-library unit and HTTP integration tests
 eval/                  Labeled demonstration questions and actual results
 demo/                  Actual CLI outputs
-.github/workflows/    Offline test workflow
 ```
 
 For a portfolio review: describe this honestly as a recent independent document-Q&A project built with AI-assisted development, and be able to reproduce and explain the retrieval/evaluation logic. Do not represent it as past employment or a production GenAI deployment.
