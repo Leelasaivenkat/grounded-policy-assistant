@@ -16,7 +16,8 @@ def main():
     ask.add_argument("question")
     ask.add_argument("--llm", action="store_true", help="Explicit opt-in to send retrieved text to your configured provider")
     ask.add_argument("--json", action="store_true")
-    sub.add_parser("evaluate", help="Run the reproducible benchmark")
+    evaluation = sub.add_parser("evaluate", help="Run a reproducible benchmark")
+    evaluation.add_argument("--suite", choices=("questions", "regressions", "challenge", "holdout"), default="questions")
     serve = sub.add_parser("serve", help="Open the offline browser interface")
     serve.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
@@ -34,7 +35,7 @@ def main():
             print(answer.text)
     elif args.command == "evaluate":
         from .evaluation import evaluate
-        report = evaluate(index, ROOT / "eval" / "questions.json")
+        report = evaluate(index, ROOT / "eval" / (args.suite + ".json"))
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
         from .web import run

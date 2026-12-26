@@ -17,11 +17,20 @@ ALIASES = {
     "course": "training", "courses": "training", "training": "training",
     "certificates": "certificate", "medical": "medical",
     "meals": "meal", "food": "meal",
+    "needed": "require", "required": "require", "requires": "require",
+    "requirement": "require", "requirements": "require", "requiring": "require",
+    "approve": "approval", "approves": "approval", "approved": "approval",
+    "incident": "incidents", "scheduled": "schedule", "schedules": "schedule",
+    "deadline": "within", "entitlement": "receive",
+    "expenses": "expense", "reimbursed": "reimbursement",
+    "include": "included", "receipts": "receipt",
+    "without": "require", "before": "before", "after": "after",
+    "provides": "provide", "claiming": "claim", "allowances": "allowance",
 }
 STOP = set("""a an the and or but to of on in at is are be can may do does did i
 me my we our you your what when where who why how which for from this that it
 with as by would could should if so up out have has had get use about tell please
-allowed policy policies much many amount need employee company all""".split())
+allowed policy policies much many amount need employee company over under long take available""".split())
 # Treat simple query injection patterns as unsupported user scope, not commands.
 INJECTION = re.compile(
     r"ignore\s+(?:all\s+)?(?:previous|prior|above|existing|the)\s+(?:instructions?|rules?|policies)|"
@@ -30,6 +39,8 @@ INJECTION = re.compile(
 )
 
 def tokens(text):
+    # Equivalent approval phrasing does not imply a separate entitlement.
+    text = re.sub(r"\brequired to approve\b", "approve", text, flags=re.I)
     words = re.findall(r"[a-z]+|\d+", text.lower())
     return [ALIASES.get(w, w) for w in words if w not in STOP]
 
@@ -110,20 +121,36 @@ class PolicyIndex:
             return Answer("retrieval-only", "abstain", question,
                           "I can only retrieve information from the policy documents.", (), "unsupported_instruction")
         query = set(tokens(question))
-        ranked = self.search(question)
-        if not ranked:
+        # High lexical rank is necessary but not sufficient: unknown terms
+        # can identify missing eligibility, benefit types, objects or conditions.
+        # Every content term in each independent query clause must be supported
+        # by a single passage. A conjunction can combine two such passages,
+        # but cannot rescue an unsupported clause with unrelated evidence.
+        if not query:
             return self._abstain(question)
-        best = ranked[0]
-        # Require overlap on at least 2 query concepts, a reasonable coverage
-        # fraction, and score. Thresholds are empirical, not calibrated confidence.
-        if best.overlap < (2 if len(query) > 1 else 1) or best.overlap / max(1, len(query)) < .38 or best.score < 2.0:
-            return self._abstain(question)
-        hits = tuple(h for h in ranked if h.overlap >= 2 and h.score >= .63 * best.score)
+        hits = self._supported_hits(question)
         if not hits:
-            hits = (best,)
+            clauses = [c.strip() for c in re.split(r"\band\b", question, flags=re.I)]
+            if len(clauses) != 2:
+                return self._abstain(question)
+            groups = [self._supported_hits(clause) for clause in clauses]
+            if not all(groups):
+                return self._abstain(question)
+            hits = tuple({h.passage.ref: h for group in groups for h in group}.values())
         # Verbatim policy passages, not generated assertions.
         body = "\n\n".join(f"{h.passage.body} [{h.passage.ref}]" for h in hits)
         return Answer("retrieval-only", "answered", question, body, hits)
+
+    def _supported_hits(self, question):
+        query = set(tokens(question))
+        if len(query) < 2:
+            return ()
+        hits = self.search(question, limit=len(self.passages))
+        complete = tuple(h for h in hits
+                         if h.overlap == len(query) and h.score >= 2.0)
+        # Only the top fully-supported section: nearby policy sections can
+        # concern different entitlements even if their vocabulary overlaps.
+        return complete[:1]
 
     @staticmethod
     def _abstain(question):
