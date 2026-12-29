@@ -1,5 +1,7 @@
 # Policy Desk | Evidence-first HR policy assistant
 
+**Actual workflow video:** [Watch the captioned terminal walkthrough (MP4)](docs/project-walkthrough.mp4) — Actual evidence retrieval, a supported answer, abstention and regression checks. Recorded local interaction with synthetic data; no narration.
+
 ![Policy Desk architecture and verified demonstration results](demo/architecture.svg)
 
 An offline-first HR policy question-answering portfolio project. The goal is to help an employee locate the exact written policy behind an answer rather than trusting a chatbot's unsupported summary.
